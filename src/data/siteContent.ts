@@ -14,9 +14,9 @@ export const heroPillars = [
 ]
 
 export const heroStats = [
-  { label: 'Enterprise launches', value: '120+' },
-  { label: 'Learners trained', value: '4,500+' },
-  { label: 'Global partners', value: '65+' },
+  { label: 'Enterprise launches', value: '5+' },
+  { label: 'Learners trained', value: '20+' },
+  { label: 'Global partners', value: '10+' },
 ]
 
 export const trustPoints = [
@@ -39,7 +39,7 @@ export const onebitArms = [
     href: '/bridge',
     stats: [
       { label: 'Roles filled', value: '80+' },
-      { label: 'Partner companies', value: '65+' },
+      { label: 'Partner companies', value: '10+' },
       { label: 'Hiring cycle', value: '-35% time' },
     ],
   },
@@ -52,7 +52,7 @@ export const onebitArms = [
     cta: 'Explore Build',
     href: '/build/projects',
     stats: [
-      { label: 'Enterprise launches', value: '120+' },
+      { label: 'Enterprise launches', value: '5+' },
       { label: 'AI & automation projects', value: '40+' },
       { label: 'Regions served', value: '10+' },
     ],
@@ -66,7 +66,7 @@ export const onebitArms = [
     cta: 'Explore Learn',
     href: '/learn/individuals',
     stats: [
-      { label: 'Learners trained', value: '4,500+' },
+      { label: 'Learners trained', value: '20+' },
       { label: 'Tracks & programs', value: '20+' },
       { label: 'Job-ready satisfaction', value: '96%' },
     ],
@@ -237,7 +237,7 @@ export const testimonials = [
     name: 'Kunle Bamidele',
     role: 'Head of People, Growth FMCG',
     metricLabelLeft: 'Teams trained',
-    metricValueLeft: '120+',
+    metricValueLeft: '5+',
     metricLabelRight: 'Satisfaction',
     metricValueRight: '96%',
   },

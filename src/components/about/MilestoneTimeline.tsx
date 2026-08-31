@@ -14,7 +14,7 @@ const MILESTONES: Milestone[] = [
   { year: '2021', title: 'Build ships', content: 'First intelligent enterprise systems delivered — credit intelligence, ERP and automation for African businesses.', icon: Boxes, accent: I },
   { year: '2022', title: 'Learn launches', content: 'Cohort-based, job-ready academies open. The first thousands of learners are trained.', icon: GraduationCap, accent: E },
   { year: '2023', title: 'Bridge connects', content: 'Vetted, Onebit-trained talent matched to real industry roles.', icon: GitMerge, accent: G },
-  { year: '2024', title: 'Scale', content: '120+ enterprise launches, 4,500+ learners trained, 65+ partners, 96% satisfaction.', icon: TrendingUp, accent: E },
+  { year: '2024', title: 'Scale', content: '5+ enterprise launches, 20+ learners trained, 10+ partners, 96% satisfaction.', icon: TrendingUp, accent: E },
   { year: 'Now', title: 'One hub, three arms', content: 'Building technology, developing people, connecting opportunity — Africa-first, to a global standard.', icon: Sparkles, accent: G },
 ]
 

@@ -122,9 +122,9 @@ export function AboutPage() {
       <section className="container">
         <RevealGroup className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {[
-            { value: '120+', label: 'Enterprise launches', color: '#5A4FE0' },
-            { value: '4,500+', label: 'Learners trained', color: '#13B97A' },
-            { value: '65+', label: 'Global partners', color: '#5A4FE0' },
+            { value: '5+', label: 'Enterprise launches', color: '#5A4FE0' },
+            { value: '20+', label: 'Learners trained', color: '#13B97A' },
+            { value: '10+', label: 'Global partners', color: '#5A4FE0' },
             { value: '96%', label: 'Learner satisfaction', color: '#F5A623' },
           ].map((s) => (
             <RevealItem

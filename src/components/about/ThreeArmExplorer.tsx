@@ -31,7 +31,7 @@ const ARMS: Arm[] = [
     href: '/build/projects',
     desc: 'We design, engineer, and deploy mission-critical enterprise systems — from real-time data platforms and predictive AI to end-to-end ERP and process automation.',
     capabilities: ['Data & AI Architecture', 'Custom ERP & Workflow', 'Intelligent APIs'],
-    stat: { value: '120+', label: 'Enterprise launches' },
+    stat: { value: '5+', label: 'Enterprise launches' },
   },
   {
     index: '02',
@@ -44,7 +44,7 @@ const ARMS: Arm[] = [
     href: '/learn/individuals',
     desc: 'Cohort-based, case-study-driven tech education for ambitious individuals and high-performing corporate teams. We develop the human capital driving Africa’s digital frontier.',
     capabilities: ['Cohort Academies', 'Corporate Upskilling', 'Live Capstones'],
-    stat: { value: '4,500+', label: 'Learners trained' },
+    stat: { value: '20+', label: 'Learners trained' },
   },
   {
     index: '03',
@@ -57,7 +57,7 @@ const ARMS: Arm[] = [
     href: '/coming-soon',
     desc: 'We connect vetted, Onebit-trained talent directly to real enterprise roles — accelerating hiring cycles and bridging capable professionals to high-impact work.',
     capabilities: ['Vetted Engineers', 'Rapid Matching', 'Partner Ecosystem'],
-    stat: { value: '65+', label: 'Global partner orgs' },
+    stat: { value: '10+', label: 'Global partner orgs' },
   },
 ]
 

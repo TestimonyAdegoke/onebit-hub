@@ -42,7 +42,7 @@ export function PresenceMap() {
             <p className="text-[11px] uppercase tracking-wider text-white/50">Regions</p>
           </div>
           <div>
-            <p className="font-mono text-2xl font-bold text-white">65+</p>
+            <p className="font-mono text-2xl font-bold text-white">10+</p>
             <p className="text-[11px] uppercase tracking-wider text-white/50">Global partners</p>
           </div>
         </div>
