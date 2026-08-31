@@ -4,6 +4,8 @@ import { ArrowLeft, CheckCircle2, CreditCard, Shield, Clock, Users, Award } from
 import { Button } from '../../components/ui/button.tsx'
 import { courseDetails } from '../../data/courseDetails.ts'
 import { useGsapReveal } from '../../hooks/useGsapReveal.ts'
+import { submitLead } from '../../lib/formConfig.ts'
+import { useToast } from '../../components/shared/Toast.tsx'
 
 // Course pricing configuration
 const coursePricing: Record<string, { price: number; currency: string }> = {
@@ -17,11 +19,12 @@ const coursePricing: Record<string, { price: number; currency: string }> = {
 export function EnrollPage() {
   const { courseId } = useParams<{ courseId: string }>()
   const navigate = useNavigate()
+  const { toast } = useToast()
   const containerRef = useGsapReveal<HTMLDivElement>()
-  
+
   const course = courseId ? courseDetails[courseId] : null
   const pricing = courseId ? coursePricing[courseId] : null
-  
+
   const [isLoading, setIsLoading] = useState(false)
   const [formData, setFormData] = useState({
     fullName: '',
@@ -30,7 +33,7 @@ export function EnrollPage() {
     experience: 'beginner',
   })
 
-  if (!course || !pricing) {
+  if (!course) {
     return (
       <div className="container flex min-h-[60vh] flex-col items-center justify-center text-center">
         <h2 className="text-3xl font-bold text-neutral-900 dark:text-white">Course Not Found</h2>
@@ -59,20 +62,25 @@ export function EnrollPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
-
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 800))
-      alert('Your enrollment has been submitted. We will contact you with payment and onboarding details.')
-      if (courseId) {
-        navigate(`/learn/course/${courseId}`)
-      } else {
-        navigate('/learn/individuals')
-      }
-    } catch (error) {
-      console.error('Enrollment error:', error)
-      alert('There was an error processing your enrollment. Please try again.')
-    } finally {
-      setIsLoading(false)
+    const ok = await submitLead({
+      form: 'enroll',
+      course: course.title,
+      name: formData.fullName,
+      email: formData.email,
+      phone: formData.phone,
+      experience: formData.experience,
+    })
+    setIsLoading(false)
+    if (ok && courseId) {
+      navigate(`/learn/course/${courseId}?status=success`)
+    } else if (ok) {
+      navigate('/learn/individuals')
+    } else {
+      toast({
+        variant: 'warning',
+        title: "Couldn't submit your enrollment",
+        description: 'Please email us at admin@onebithub.com and we\'ll get you set up.',
+      })
     }
   }
 
@@ -102,7 +110,7 @@ export function EnrollPage() {
                 Enroll in {course.title}
               </h1>
               <p className="mt-3 text-neutral-600 dark:text-neutral-400">
-                Complete your enrollment to start your trading journey with Onebit.
+                Complete your enrollment to start learning with Onebit.
               </p>
             </div>
 
@@ -184,7 +192,7 @@ export function EnrollPage() {
                 <div className="flex items-center justify-between py-3 border-b border-neutral-200 dark:border-neutral-700">
                   <span className="text-neutral-600 dark:text-neutral-400">Course Fee</span>
                   <span className="text-xl font-bold text-neutral-900 dark:text-white">
-                    {formatPrice(pricing.price, pricing.currency)}
+                    {pricing ? formatPrice(pricing.price, pricing.currency) : 'Shared on confirmation'}
                   </span>
                 </div>
                 <p className="mt-4 text-xs text-neutral-500 dark:text-neutral-400">
@@ -206,7 +214,7 @@ export function EnrollPage() {
                 ) : (
                   <span className="flex items-center gap-2">
                     <CreditCard className="h-4 w-4" />
-                    Enroll for {formatPrice(pricing.price, pricing.currency)}
+                    {pricing ? `Enroll for ${formatPrice(pricing.price, pricing.currency)}` : 'Submit application'}
                   </span>
                 )}
               </Button>
@@ -264,10 +272,10 @@ export function EnrollPage() {
                 <h3 className="font-semibold text-neutral-900 dark:text-white mb-4">What's Included</h3>
                 <ul className="space-y-3">
                   {[
-                    '6 weeks of structured learning',
-                    'Live trading sessions with instructor',
-                    'Access to private learning community',
-                    'Trading journal templates',
+                    `${course.duration} of structured learning`,
+                    'Live sessions with your instructor',
+                    'Access to the private learning community',
+                    'Hands-on projects & capstone',
                     'Certificate of completion',
                     'Lifetime access to course materials',
                   ].map((item, i) => (

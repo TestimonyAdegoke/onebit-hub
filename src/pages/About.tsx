@@ -1,22 +1,57 @@
-import { Linkedin } from 'lucide-react'
 import { Button } from '../components/ui/button.tsx'
-import { leadership, missionStatements } from '../data/siteContent.ts'
+import { missionStatements } from '../data/siteContent.ts'
 import { DecodeText } from '../components/shared/DecodeText.tsx'
-import { Reveal, RevealGroup, RevealItem, TiltCard } from '../components/shared/interactions.tsx'
+import { Reveal, RevealGroup, RevealItem } from '../components/shared/interactions.tsx'
+import { CountUp } from '../components/shared/CountUp.tsx'
 import { Aurora } from '../components/shared/Aurora.tsx'
 import { MilestoneTimeline } from '../components/about/MilestoneTimeline.tsx'
 import { ThreeArmExplorer } from '../components/about/ThreeArmExplorer.tsx'
+import { LeaderCard, type LeaderInfo } from '../components/about/LeaderCard.tsx'
 
-const leaderAccent: Record<string, string> = {
-  'Founder & CEO': '#5A4FE0',
-  'Chief Financial Officer': '#F5A623',
-  'Chief Learning Officer': '#13B97A',
-}
-const leaderDescriptions: Record<string, string> = {
-  'Founder & CEO': 'Sets the vision and leads the Onebit organization.',
-  'Chief Financial Officer': 'Leads financial strategy, operations, and governance.',
-  'Chief Learning Officer': 'Leads curriculum, learning experience, and outcomes.',
-}
+const LEADERSHIP_TEAM: LeaderInfo[] = [
+  {
+    name: 'Testimony Adegoke',
+    role: 'Founder & CEO',
+    domain: 'Vision · Build Pillar',
+    bio: 'Sets the vision, leads enterprise software architecture, and orchestrates Onebit’s pan-African digital ecosystem.',
+    accent: '#5A4FE0',
+    image: '/ceo.jpg',
+    initials: 'TA',
+    focusTags: ['Enterprise Systems', 'AI & Automation', 'Ecosystem Strategy'],
+    socials: {
+      linkedin: 'https://linkedin.com',
+      email: 'admin@onebithub.com',
+    },
+  },
+  {
+    name: 'Joyce Utibeno-Adegoke',
+    role: 'Chief Financial Officer',
+    domain: 'Capital · Governance',
+    bio: 'Directs financial engineering, resource allocation, compliance governance, and sustainable business scalability.',
+    accent: '#F5A623',
+    image: '/joyce.jpg',
+    initials: 'JU',
+    focusTags: ['Capital Strategy', 'Governance', 'Operational Scaling'],
+    socials: {
+      linkedin: 'https://linkedin.com',
+      email: 'admin@onebithub.com',
+    },
+  },
+  {
+    name: 'Chosen Uzodinma',
+    role: 'Chief Learning Officer',
+    domain: 'Talent · Learn & Bridge',
+    bio: 'Leads pedagogy, live capstone curriculums, and bridges high-performing tech graduates into real industry roles.',
+    accent: '#13B97A',
+    image: '/chosen.jpg',
+    initials: 'CU',
+    focusTags: ['Curriculum Engineering', 'Talent Pipelines', 'Learner Outcomes'],
+    socials: {
+      linkedin: 'https://linkedin.com',
+      email: 'admin@onebithub.com',
+    },
+  },
+]
 
 export function AboutPage() {
   return (
@@ -83,7 +118,29 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Journey — orbital timeline */}
+      {/* Impact counters */}
+      <section className="container">
+        <RevealGroup className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          {[
+            { value: '120+', label: 'Enterprise launches', color: '#5A4FE0' },
+            { value: '4,500+', label: 'Learners trained', color: '#13B97A' },
+            { value: '65+', label: 'Global partners', color: '#5A4FE0' },
+            { value: '96%', label: 'Learner satisfaction', color: '#F5A623' },
+          ].map((s) => (
+            <RevealItem
+              key={s.label}
+              className="rounded-2xl border border-neutral-900/10 bg-white/90 p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-card dark:border-white/10 dark:bg-neutral-900/70"
+            >
+              <p className="font-mono text-3xl font-bold md:text-4xl" style={{ color: s.color }}>
+                <CountUp value={s.value} />
+              </p>
+              <p className="mt-1 text-xs uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">{s.label}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </section>
+
+      {/* Journey timeline */}
       <section className="container space-y-8">
         <div className="max-w-2xl">
           <p className="eyebrow">Our journey</p>
@@ -179,43 +236,13 @@ export function AboutPage() {
             Founders and leadership driving the Build, Learn and Bridge pillars.
           </p>
         </div>
-        <div className="grid gap-6 md:grid-cols-3">
-          {leadership.map((leader) => {
-            const accent = leaderAccent[leader.role] ?? '#5A4FE0'
-            return (
-              <TiltCard
-                key={leader.role}
-                max={7}
-                className="spotlight-card group relative overflow-hidden rounded-3xl border border-neutral-900/10 bg-white/90 p-6 shadow-soft dark:border-white/10 dark:bg-neutral-900/80"
-              >
-                <span className="absolute inset-x-0 top-0 h-1" style={{ background: accent }} />
-                <div className="flex items-center gap-4">
-                  <span
-                    className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl text-lg font-bold text-white"
-                    style={{ background: accent }}
-                  >
-                    {leader.name.charAt(0)}
-                  </span>
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: accent }}>
-                      {leader.role}
-                    </p>
-                    <p className="mt-1 text-xl font-semibold text-neutral-900 dark:text-white">{leader.name}</p>
-                  </div>
-                </div>
-                <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-300">{leaderDescriptions[leader.role]}</p>
-                <a
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-80"
-                  style={{ color: accent }}
-                >
-                  <Linkedin size={15} /> Connect
-                </a>
-              </TiltCard>
-            )
-          })}
-        </div>
+        <RevealGroup className="grid gap-6 md:grid-cols-3">
+          {LEADERSHIP_TEAM.map((leader) => (
+            <RevealItem key={leader.name}>
+              <LeaderCard leader={leader} />
+            </RevealItem>
+          ))}
+        </RevealGroup>
       </section>
 
       {/* Why we exist + Partner CTA */}

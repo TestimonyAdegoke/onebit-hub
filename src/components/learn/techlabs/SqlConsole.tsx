@@ -25,7 +25,7 @@ type Result = { cols: string[]; rows: Row[] } | { error: string }
 
 function runSql(query: string): Result {
   try {
-    let q = query.trim().replace(/;$/, '')
+    const q = query.trim().replace(/;$/, '')
     const m = q.match(/^select\s+(.+?)\s+from\s+sales(?:\s+where\s+(.+?))?(?:\s+order\s+by\s+(.+?))?(?:\s+limit\s+(\d+))?$/is)
     if (!m) throw new Error('Only: SELECT <cols> FROM sales [WHERE ...] [ORDER BY col [ASC|DESC]] [LIMIT n]')
     const [, colsRaw, whereRaw, orderRaw, limitRaw] = m

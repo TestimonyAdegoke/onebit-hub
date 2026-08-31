@@ -69,11 +69,11 @@ export function FloatingCta() {
             {getCtaText()}
           </Link>
           <Link
-            to="/build/demo"
+            to="/build/projects"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2.5 text-sm font-medium text-neutral-700 transition-all hover:border-brand-primary hover:text-brand-primary dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
           >
             <Play size={14} />
-            Demos
+            Apps
           </Link>
           {showScrollTop && (
             <button
@@ -126,7 +126,7 @@ export function FloatingCta() {
               </div>
             </Link>
             <Link
-              to="/build/demo"
+              to="/build/projects"
               className="flex items-center gap-3 rounded-xl p-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-brand-teal/5 hover:text-brand-teal dark:text-neutral-200 dark:hover:bg-brand-teal/10"
               onClick={() => setIsExpanded(false)}
             >
@@ -134,12 +134,12 @@ export function FloatingCta() {
                 <Play size={14} />
               </div>
               <div>
-                <p className="font-semibold">View Live Demos</p>
-                <p className="text-xs text-neutral-500">Interactive sandboxes</p>
+                <p className="font-semibold">Explore our apps</p>
+                <p className="text-xs text-neutral-500">Aura, AttendOS, Montessa & Lumina Reader</p>
               </div>
             </Link>
             <a
-              href="mailto:hello@onebit.io"
+              href="mailto:admin@onebithub.com"
               className="flex items-center gap-3 rounded-xl p-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-accent-aqua/5 hover:text-accent-aqua dark:text-neutral-200 dark:hover:bg-accent-aqua/10"
               onClick={() => setIsExpanded(false)}
             >
@@ -148,7 +148,7 @@ export function FloatingCta() {
               </div>
               <div>
                 <p className="font-semibold">Email Us</p>
-                <p className="text-xs text-neutral-500">hello@onebit.io</p>
+                <p className="text-xs text-neutral-500">admin@onebithub.com</p>
               </div>
             </a>
           </div>

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Generates and downloads the Forex Trading Course Syllabus PDF
  * Uses jsPDF library for PDF generation
  */
@@ -353,7 +353,7 @@ export async function generateForexSyllabusPdf(): Promise<void> {
     doc.setFontSize(7)
     doc.setTextColor(...grayColor)
     doc.text('Â© 2024 Onebit Hub. All rights reserved.', margin, footerY)
-    doc.text('www.onebit.io | hello@onebit.io', pageWidth - margin, footerY, { align: 'right' })
+    doc.text('www.onebithub.com | admin@onebithub.com', pageWidth - margin, footerY, { align: 'right' })
   }
 
   // Add header to first page

@@ -1,6 +1,7 @@
 import { SectionHeading } from '../../components/shared/SectionHeading.tsx'
 import { servicesCatalog } from '../../data/siteContent.ts'
 import { useGsapReveal } from '../../hooks/useGsapReveal.ts'
+import { ServiceConfigurator } from '../../components/build/ServiceConfigurator.tsx'
 
 export function ServicesPage() {
   const ref = useGsapReveal<HTMLDivElement>({ y: 40 })
@@ -12,6 +13,20 @@ export function ServicesPage() {
         title="Enterprise solutions engineered for scale."
         description="From data platforms to advisory, Onebit delivers premium technology services that modernize operations."
       />
+
+      {/* Interactive configurator */}
+      <div className="space-y-5" data-animate>
+        <div className="max-w-2xl">
+          <p className="eyebrow">Configure it</p>
+          <h2 className="mt-2 font-heading text-2xl font-bold text-neutral-900 dark:text-white md:text-3xl">
+            Build your engagement, see the blueprint.
+          </h2>
+          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
+            Select the capabilities you need and watch the solution, timeline and team take shape.
+          </p>
+        </div>
+        <ServiceConfigurator />
+      </div>
 
       <div className="grid gap-6 md:grid-cols-2">
         {servicesCatalog.map((service) => (

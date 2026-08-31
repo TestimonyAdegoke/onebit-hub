@@ -2,13 +2,9 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, BookOpen, Sparkles } from 'lucide-react'
 import { SectionHeading } from '../../components/shared/SectionHeading.tsx'
 import { Button } from '../../components/ui/button.tsx'
-import {
-  professionalTracks,
-  programExperience,
-  kidsCourses,
-  kidsOutcomes,
-} from '../../data/siteContent.ts'
+import { programExperience, kidsCourses, kidsOutcomes } from '../../data/siteContent.ts'
 import { useGsapReveal } from '../../hooks/useGsapReveal.ts'
+import { CourseFinder } from '../../components/learn/CourseFinder.tsx'
 
 export function IndividualsPage() {
   const ref = useGsapReveal<HTMLDivElement>({ y: 50 })
@@ -21,26 +17,8 @@ export function IndividualsPage() {
           title="Onebit Professionals — job-ready training powered by case studies, mock interviews, and studio builds."
           description="Get career-ready in 4–8 weeks with tracks across data, software engineering, trading, and AI."
         />
-        <div className="grid gap-6 md:grid-cols-3">
-          {professionalTracks.map((track) => (
-            <article key={track.title} className="group rounded-3xl border border-neutral-900/10 bg-white/90 p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-brand-primary/30 dark:border-white/10 dark:bg-neutral-900/80 dark:hover:border-brand-primary/40">
-              <p className="text-xs uppercase tracking-[0.3em] text-brand-primary/70">{track.duration}</p>
-              <h3 className="mt-3 text-xl font-semibold text-neutral-900 dark:text-white">{track.title}</h3>
-              <ul className="mt-4 space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
-                {track.programs.map((program) => (
-                  <li key={program.slug} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-teal shrink-0"></span>
-                    <Link
-                      to={`/learn/course/${program.slug}`}
-                      className="hover:text-brand-primary hover:underline transition-colors"
-                    >
-                      {program.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+        <div data-animate>
+          <CourseFinder />
         </div>
         <div className="rounded-3xl border border-neutral-900/10 bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-900 p-10 text-white">
           <div className="grid gap-6 md:grid-cols-2 md:items-center">
@@ -52,7 +30,9 @@ export function IndividualsPage() {
                 gets career support through Onebit Bridge.
               </p>
               <div className="mt-6 flex flex-wrap gap-4">
-                <Button>Apply to Onebit Professionals</Button>
+                <Button asChild>
+                  <Link to="/contact?interest=learn">Apply to Onebit Professionals</Link>
+                </Button>
                 <Button asChild variant="secondary">
                   <Link to="/coming-soon">Meet hiring partners</Link>
                 </Button>
@@ -111,8 +91,8 @@ export function IndividualsPage() {
                 </li>
               ))}
             </ul>
-            <Button variant="ghost" className="mt-8 border border-white/30 text-white">
-              Enroll for Onebit Kids
+            <Button asChild variant="ghost" className="mt-8 border border-white/30 text-white">
+              <Link to="/contact?interest=learn">Enroll for Onebit Kids</Link>
             </Button>
           </article>
         </div>

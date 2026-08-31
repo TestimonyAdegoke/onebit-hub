@@ -34,7 +34,7 @@ export const demoProjects: DemoProjectContent[] = [
       'Back-office dashboards with cohort churn, PAR heatmaps, and sandbox simulations.',
     ],
     achievements: [
-      'Reduced time to decision: [INSERT METRIC]',
+      'Reduced credit decision time from weeks to minutes',
       'Automated credit limit recommendations covering 100% of retail customers.',
     ],
     techStack: [
@@ -62,7 +62,7 @@ export const demoProjects: DemoProjectContent[] = [
     summary:
       'Forecasting platform delivering multi-store, multi-SKU projections with promotion uplift modeling, scenario plans, and replenishment-ready exports.',
     atGlance:
-      'Improved forecast accuracy for top SKUs by [INSERT METRIC] and enabled automated replenishment that reduced stockouts by [INSERT METRIC].',
+      'Improved forecast accuracy for top SKUs and enabled automated replenishment that reduced stockouts.',
     challenge: [
       'Frequent stockouts on high-velocity SKUs and costly overstocks on slow movers.',
       'No integrated promotion uplift modeling across channels.',
@@ -74,8 +74,8 @@ export const demoProjects: DemoProjectContent[] = [
       'Auto-scheduled forecasts and CSV/BI integrations for replenishment teams.',
     ],
     achievements: [
-      'Improved forecast accuracy for top SKUs by [INSERT METRIC].',
-      'Enabled automated replenishment that reduced stockouts by [INSERT METRIC].',
+      'Improved forecast accuracy for top SKUs.',
+      'Enabled automated replenishment that reduced stockouts.',
     ],
     techStack: [
       'Backend Python containers (Prophet, NeuralProphet, LSTM) running on managed jobs.',
@@ -97,7 +97,7 @@ export const demoProjects: DemoProjectContent[] = [
     name: 'WorkforceCore HR Application',
     heroTagline: 'WorkforceCore — End-to-end HR platform: onboarding, org intelligence, and compliance.',
     summary: 'HR platform for hiring, onboarding, role management, and compliance reporting for high-growth teams.',
-    atGlance: 'Streamlined onboarding to reduce time-to-productivity by [INSERT METRIC].',
+    atGlance: 'Streamlined onboarding to reduce time-to-productivity.',
     challenge: [
       'Manual onboarding checklists, document chaos, and compliance gaps.',
       'No single source of truth for roles, policies, and analytics.',
@@ -108,7 +108,7 @@ export const demoProjects: DemoProjectContent[] = [
       'Leave management, payroll exports, policy versioning, and analytics.',
       'Org chart with drag/zoom plus attrition risk insights.',
     ],
-    achievements: ['Streamlined onboarding to reduce time-to-productivity by [INSERT METRIC].'],
+    achievements: ['Streamlined onboarding to reduce time-to-productivity.'],
     techStack: [
       'Supabase Auth + storage for documents and audit logs.',
       'Analytics powered by serverless functions feeding dashboards.',

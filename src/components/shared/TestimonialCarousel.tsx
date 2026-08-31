@@ -25,12 +25,14 @@ export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) 
   const [active, setActive] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
 
-  // Gentle auto-advance; restarts on each change and pauses while hovered.
+  // Continuous looping auto-advance; pauses ONLY when a user interacts with a card/controls.
   useEffect(() => {
     if (count <= 1 || isPaused) return
-    const timeout = setTimeout(() => setActive((prev) => (prev + 1) % count), 6000)
-    return () => clearTimeout(timeout)
-  }, [active, isPaused, count])
+    const interval = setInterval(() => {
+      setActive((prev) => (prev + 1) % count)
+    }, 2000)
+    return () => clearInterval(interval)
+  }, [isPaused, count])
 
   const go = (dir: number) => setActive((prev) => (prev + dir + count) % count)
 
@@ -70,11 +72,7 @@ export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) 
   }
 
   return (
-    <div
-      className="relative overflow-hidden"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
+    <div className="relative overflow-hidden">
       {/* Radial glow that anchors the active card. */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-teal/15 blur-3xl" />
 
@@ -86,9 +84,13 @@ export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) 
             <article
               key={item.name}
               onClick={() => !isActive && setActive(index)}
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onTouchStart={() => setIsPaused(true)}
+              onTouchEnd={() => setIsPaused(false)}
               style={cardStyle(offset)}
               aria-hidden={!isActive}
-              className={`absolute left-1/2 top-1/2 flex h-[380px] w-[300px] flex-col justify-between rounded-2xl border p-6 transition-all duration-500 ease-out sm:w-[360px] md:w-[400px] md:p-7 ${
+              className={`absolute left-1/2 top-1/2 flex h-[380px] w-[300px] flex-col justify-between rounded-2xl border p-6 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] sm:w-[360px] md:w-[400px] md:p-7 ${
                 isActive
                   ? 'border-brand-teal/40 bg-gradient-to-br from-[#12172A] to-[#1A2138] shadow-[0_30px_80px_-20px_rgba(90,79,224,0.5)]'
                   : 'cursor-pointer border-white/10 bg-gradient-to-br from-[#12172A] to-[#161D32] shadow-2xl'
@@ -135,7 +137,11 @@ export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) 
       </div>
 
       {/* Controls: arrows + segmented progress bars. */}
-      <div className="mt-8 flex items-center justify-center gap-5">
+      <div
+        className="mt-8 flex items-center justify-center gap-5"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
         <button
           type="button"
           onClick={() => go(-1)}

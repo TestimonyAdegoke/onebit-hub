@@ -19,28 +19,6 @@ export const heroStats = [
   { label: 'Global partners', value: '65+' },
 ]
 
-export const pillars = [
-  {
-    title: 'BUILD — Enterprise Technology Solutions',
-    description:
-      'We design, engineer, and deploy intelligent systems—from data platforms to ERP implementations—helping companies operate smarter and scale faster.',
-    cta: 'View Projects & Services',
-    href: '/build/projects',
-  },
-  {
-    title: 'LEARN — Tech Education for Individuals & Corporates',
-    description: 'Personalized, case-study based learning that gets you job-ready in weeks.',
-    cta: 'Explore Learn Programs',
-    href: '/learn/individuals',
-  },
-  {
-    title: 'BRIDGE — Talent-to-Industry Platform',
-    description: 'Connecting trained Onebit professionals to companies seeking modern tech skills.',
-    cta: 'Discover Bridge',
-    href: '/bridge',
-  },
-]
-
 export const trustPoints = [
   'Enterprise-grade delivery',
   'Industry-recognized curriculum',
@@ -92,40 +70,6 @@ export const onebitArms = [
       { label: 'Tracks & programs', value: '20+' },
       { label: 'Job-ready satisfaction', value: '96%' },
     ],
-  },
-]
-
-export const projectCards = [
-  {
-    title: 'Credit Intelligence Platform',
-    description:
-      'Unified customer data, AI-powered underwriting, and regulatory-grade reporting for pan-African lenders.',
-    category: 'Data & AI',
-  },
-  {
-    title: 'Demand Forecasting Engine',
-    description: 'Time-series modeling and scenario planning for global FMCG supply teams.',
-    category: 'AI & Automation',
-  },
-  {
-    title: 'HR Workflow Automation System',
-    description: 'Odoo + custom services digitizing onboarding, payroll, and compliance for distributed teams.',
-    category: 'ERP',
-  },
-  {
-    title: 'HR Application (WorkforceCore)',
-    description: 'Talent marketplace with performance analytics for high-growth companies.',
-    category: 'Talent Platforms',
-  },
-  {
-    title: 'Inventory Management System (BuildStock)',
-    description: 'Real-time SKU visibility, IoT integrations, and procurement automation.',
-    category: 'Supply Chain',
-  },
-  {
-    title: 'Appraisal & Task Management System',
-    description: 'Continuous feedback, OKRs, and task orchestration for modern enterprises.',
-    category: 'Productivity',
   },
 ]
 
@@ -276,39 +220,6 @@ export const bridgeCompanies = [
   'Request custom upskilling programs',
 ]
 
-export const demoWidgets = [
-  {
-    title: 'Credit scoring sandbox',
-    description: 'Adjust credit policies, risk bands, and see instant portfolio impact.',
-    slug: 'credit-intelligence',
-    href: '/build/demo/credit-intelligence',
-  },
-  {
-    title: 'Demand forecasting scenario builder',
-    description: 'Model promotions, macro shifts, and logistics constraints in one place.',
-    slug: 'demand-forecasting-engine',
-    href: '/build/demo/demand-forecasting-engine',
-  },
-  {
-    title: 'HR onboarding flow simulator',
-    description: 'Experience automated employee journeys, compliance, and workflow approvals.',
-    slug: 'workforcecore-hr-app',
-    href: '/build/demo/workforcecore-hr-app',
-  },
-  {
-    title: 'Performance & task automation',
-    description: 'Link daily tasks to appraisal scorecards with calibration-ready dashboards.',
-    slug: 'perform-deliver',
-    href: '/build/demo/perform-deliver',
-  },
-  {
-    title: 'Inventory automation preview',
-    description: 'Simulate reorder points, supplier SLAs, and IoT-triggered automations.',
-    slug: 'buildstock-hommes',
-    href: '/build/demo/buildstock-hommes',
-  },
-]
-
 export const testimonials = [
   {
     quote:
@@ -384,7 +295,7 @@ export const missionStatements = {
 }
 
 export const contactChannels = {
-  email: 'hello@onebit.io',
+  email: 'admin@onebithub.com',
   phone: '+234 813 979 0293',
   address: 'Benny Otuya street, F01, Kubwa, Abuja',
 }

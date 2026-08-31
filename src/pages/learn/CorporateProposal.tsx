@@ -6,9 +6,12 @@ import { Button } from '../../components/ui/button.tsx'
 import { corporateTracks } from '../../data/siteContent.ts'
 import { useGsapReveal } from '../../hooks/useGsapReveal.ts'
 import { gsap } from '../../lib/gsap.ts'
+import { submitLead } from '../../lib/formConfig.ts'
+import { useToast } from '../../components/shared/Toast.tsx'
 
 export function CorporateProposalPage() {
   const ref = useGsapReveal<HTMLDivElement>({ y: 50 })
+  const { toast } = useToast()
   const formRef = useRef<HTMLFormElement>(null)
   const [selectedTracks, setSelectedTracks] = useState<string[]>([])
   const [requirementType, setRequirementType] = useState<'training' | 'saas'>('training')
@@ -41,18 +44,37 @@ export function CorporateProposalPage() {
     )
   }
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = formRef.current
     if (!form) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        form,
-        { scale: 1 },
-        { scale: 0.98, yoyo: true, repeat: 1, duration: 0.2, ease: 'power1.inOut' },
-      )
-    }, form)
-    ctx.revert()
+    gsap.fromTo(form, { scale: 1 }, { scale: 0.98, yoyo: true, repeat: 1, duration: 0.2, ease: 'power1.inOut' })
+
+    const data: Record<string, string> = {
+      form: 'corporate-proposal',
+      requirementType,
+      tracks: selectedTracks.join(', '),
+      services: selectedServices.join(', '),
+    }
+    new FormData(form).forEach((v, k) => {
+      data[k] = String(v)
+    })
+
+    const ok = await submitLead(data)
+    if (ok) {
+      toast({
+        variant: 'success',
+        title: 'Proposal request sent',
+        description: "Thanks — we'll get back to you within 2 business days with a tailored proposal.",
+      })
+      form.reset()
+    } else {
+      toast({
+        variant: 'warning',
+        title: "Couldn't send just now",
+        description: 'Please email us at admin@onebithub.com.',
+      })
+    }
   }
 
   const inputClass =

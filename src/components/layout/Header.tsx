@@ -33,7 +33,7 @@ const buildMenu = [
     description: 'End-to-end technology consulting and implementation'
   },
   {
-    label: 'Projects & Demos',
+    label: 'Products & Demos',
     to: '/build/projects',
     description: 'Explore our portfolio of enterprise systems and AI solutions'
   },

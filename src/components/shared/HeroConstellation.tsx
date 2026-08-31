@@ -25,6 +25,12 @@ export function HeroConstellation({ className }: { className?: string }) {
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
     renderer.setSize(width(), height())
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.domElement.style.position = 'absolute'
+    renderer.domElement.style.top = '0'
+    renderer.domElement.style.left = '0'
+    renderer.domElement.style.width = '100%'
+    renderer.domElement.style.height = '100%'
+    renderer.domElement.style.pointerEvents = 'none'
     mount.appendChild(renderer.domElement)
 
     const group = new THREE.Group()
@@ -119,18 +125,16 @@ export function HeroConstellation({ className }: { className?: string }) {
     if (!reduce) window.addEventListener('mousemove', onMove, { passive: true })
 
     const onResize = () => {
-      camera.aspect = width() / height()
+      const w = width()
+      const h = height()
+      camera.aspect = w / h
       camera.updateProjectionMatrix()
-      renderer.setSize(width(), height())
+      renderer.setSize(w, h)
     }
     const ro = new ResizeObserver(onResize)
     ro.observe(mount)
 
     let raf = 0
-    let visible = true
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0 })
-    io.observe(mount)
-
     const render = () => renderer.render(scene, camera)
 
     if (reduce) {
@@ -140,7 +144,6 @@ export function HeroConstellation({ className }: { className?: string }) {
       const clock = new THREE.Clock()
       const loop = () => {
         raf = requestAnimationFrame(loop)
-        if (!visible) return
         const t = clock.getElapsedTime()
         current.x += (target.x - current.x) * 0.05
         current.y += (target.y - current.y) * 0.05
@@ -155,7 +158,6 @@ export function HeroConstellation({ className }: { className?: string }) {
       cancelAnimationFrame(raf)
       window.removeEventListener('mousemove', onMove)
       ro.disconnect()
-      io.disconnect()
       pointsGeo.dispose()
       lineGeo.dispose()
       pointsMat.dispose()

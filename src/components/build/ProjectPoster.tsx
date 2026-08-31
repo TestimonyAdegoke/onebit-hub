@@ -63,7 +63,18 @@ function Motif({ slug, accent }: { slug: string; accent: string }) {
       </svg>
     )
   }
-  // omugwo — sidebar + cards
+  if (slug === 'lumina') {
+    // document lines with a highlighted passage
+    return (
+      <svg viewBox="0 0 160 100" className="w-2/3">
+        {[0, 1, 2, 4, 5].map((i) => (
+          <rect key={i} x="14" y={12 + i * 15} width={i === 5 ? 90 : 132} height="7" rx="3.5" fill={accent} opacity="0.35" />
+        ))}
+        <rect x="14" y="57" width="132" height="7" rx="3.5" fill={accent} opacity="0.9" />
+      </svg>
+    )
+  }
+  // montessa — sidebar + cards
   return (
     <svg viewBox="0 0 160 100" className="w-3/4">
       <rect x="6" y="6" width="34" height="88" rx="6" fill={accent} opacity="0.5" />

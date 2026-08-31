@@ -33,8 +33,8 @@ const CLASSES = [
   { name: 'Primary 5 — Gold', meta: '29 students' },
 ]
 
-/** In-browser preview of the standalone schools admin portal (Omugwo-derived). */
-export function OmugwoMockup() {
+/** In-browser preview of Montessa — the standalone schools admin portal. */
+export function MontessaMockup() {
   return (
     <div className="flex bg-[#f7f7fb] text-neutral-800">
       {/* Sidebar */}
@@ -43,7 +43,7 @@ export function OmugwoMockup() {
           <span className="flex h-6 w-6 items-center justify-center rounded-lg text-white" style={{ background: V }}>
             <GraduationCap size={13} />
           </span>
-          <span className="text-sm font-bold text-neutral-900">Scholar</span>
+          <span className="text-sm font-bold text-neutral-900">Montessa</span>
         </div>
         <nav className="space-y-1">
           {NAV.map((n) => {

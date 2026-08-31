@@ -102,8 +102,8 @@ export function LegalPage() {
           </h3>
           <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-300">
             If you have any questions about our terms, privacy practices, or cookie usage, please reach out to us at{' '}
-            <a href="mailto:legal@onebit.io" className="text-brand-primary hover:underline">
-              legal@onebit.io
+            <a href="mailto:admin@onebithub.com" className="text-brand-primary hover:underline">
+              admin@onebithub.com
             </a>
             {' '}or through our{' '}
             <a href="/contact" className="text-brand-primary hover:underline">

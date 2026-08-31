@@ -10,11 +10,13 @@ export function BrowserFrame({
   url,
   tone = 'light',
   className,
+  overlay,
 }: {
   children: ReactNode
   url: string
   tone?: 'light' | 'dark'
   className?: string
+  overlay?: ReactNode
 }) {
   const dark = tone === 'dark'
   return (
@@ -45,7 +47,10 @@ export function BrowserFrame({
           {url}
         </div>
       </div>
-      <div className="relative">{children}</div>
+      <div className="relative">
+        {children}
+        {overlay}
+      </div>
     </div>
   )
 }

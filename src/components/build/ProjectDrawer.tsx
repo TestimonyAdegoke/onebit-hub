@@ -1,10 +1,11 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { X, ArrowRight, ExternalLink, Check } from 'lucide-react'
+import { X, ArrowRight, ExternalLink, Check, Sparkles } from 'lucide-react'
 import type { FeaturedProject } from '../../data/featuredProjects.ts'
 import { BrowserFrame } from './BrowserFrame.tsx'
+import { HotspotTour } from './HotspotTour.tsx'
 
 /** Right-side drawer showing the full interactive demo + details for a project. */
 export function ProjectDrawer({
@@ -19,6 +20,7 @@ export function ProjectDrawer({
   onClose: () => void
 }) {
   const reduce = useReducedMotion()
+  const [showTour, setShowTour] = useState(true)
 
   useEffect(() => {
     if (!project) return
@@ -77,9 +79,27 @@ export function ProjectDrawer({
               </p>
 
               {/* live interactive demo */}
-              <BrowserFrame url={project.liveUrl.replace(/^https?:\/\//, '')} tone={tone}>
-                {mockup}
-              </BrowserFrame>
+              <div>
+                <BrowserFrame
+                  url={project.liveUrl ? project.liveUrl.replace(/^https?:\/\//, '') : `${project.name.toLowerCase()} · preview`}
+                  tone={tone}
+                  overlay={showTour && project.tour.length ? <HotspotTour steps={project.tour} accent={project.accent} /> : null}
+                >
+                  {mockup}
+                </BrowserFrame>
+                {project.tour.length > 0 && (
+                  <div className="mt-2 flex items-center justify-between">
+                    <p className="text-xs text-neutral-400">Interactive preview of the live app</p>
+                    <button
+                      onClick={() => setShowTour((v) => !v)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold transition hover:opacity-80"
+                      style={{ color: project.accent }}
+                    >
+                      <Sparkles size={13} /> {showTour ? 'Hide tour' : 'Guided tour'}
+                    </button>
+                  </div>
+                )}
+              </div>
 
               <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">{project.summary}</p>
 
@@ -117,14 +137,16 @@ export function ProjectDrawer({
               >
                 Request the full experience <ArrowRight size={16} />
               </Link>
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 px-4 py-3 text-sm font-semibold text-neutral-700 transition hover:border-neutral-300 dark:border-white/15 dark:text-neutral-200"
-              >
-                See it live <ExternalLink size={14} />
-              </a>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 px-4 py-3 text-sm font-semibold text-neutral-700 transition hover:border-neutral-300 dark:border-white/15 dark:text-neutral-200"
+                >
+                  See it live <ExternalLink size={14} />
+                </a>
+              )}
             </div>
           </motion.aside>
         </motion.div>

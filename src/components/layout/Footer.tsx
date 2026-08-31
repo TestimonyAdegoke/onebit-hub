@@ -3,7 +3,7 @@ import { Mark } from '../shared/Logo.tsx'
 
 const buildLinks = [
   { label: 'Services', to: '/build/services' },
-  { label: 'Projects & Demos', to: '/build/projects' },
+  { label: 'Products & Demos', to: '/build/projects' },
 ]
 
 const learnLinks = [
@@ -50,7 +50,7 @@ export function Footer() {
               intelligence, built for people — Africa-first, to a global standard.
             </p>
             <p className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">
-              Abuja, Nigeria · hello@onebit.io
+              Abuja, Nigeria · admin@onebithub.com
             </p>
           </div>
 

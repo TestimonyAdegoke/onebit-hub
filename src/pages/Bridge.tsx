@@ -88,8 +88,8 @@ export function BridgePage() {
                 ),
               )}
             </ul>
-            <Button variant="ghost" className="mt-6 border border-white/30 text-white">
-              Partner with Bridge
+            <Button asChild variant="ghost" className="mt-6 border border-white/30 text-white">
+              <Link to="/contact?interest=bridge">Partner with Bridge</Link>
             </Button>
           </div>
         </div>

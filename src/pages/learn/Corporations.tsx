@@ -3,6 +3,7 @@ import { SectionHeading } from '../../components/shared/SectionHeading.tsx'
 import { Button } from '../../components/ui/button.tsx'
 import { corporateTracks, corporateFeatures } from '../../data/siteContent.ts'
 import { useGsapReveal } from '../../hooks/useGsapReveal.ts'
+import { UpskillRoiCalculator } from '../../components/learn/UpskillRoiCalculator.tsx'
 
 export function CorporationsPage() {
   const ref = useGsapReveal<HTMLDivElement>({ y: 40 })
@@ -15,6 +16,9 @@ export function CorporationsPage() {
           title="Upskill your team with modern, industry-relevant technology training."
           description="Customized curriculum, hands-on workshops, and executive dashboards for measuring capability growth."
         />
+        <div data-animate>
+          <UpskillRoiCalculator />
+        </div>
         <div className="rounded-3xl border border-neutral-900/10 bg-white/90 p-8 shadow-soft dark:border-white/10 dark:bg-neutral-900/80">
           <div className="grid gap-6 md:grid-cols-2">
             <div>
@@ -66,8 +70,8 @@ export function CorporationsPage() {
                 ),
               )}
             </ul>
-            <Button variant="ghost" className="mt-6 border border-white/30 text-white">
-              Schedule a discovery session
+            <Button asChild variant="ghost" className="mt-6 border border-white/30 text-white">
+              <Link to="/contact?interest=learn">Schedule a discovery session</Link>
             </Button>
           </div>
         </div>
